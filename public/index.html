@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Join Room</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Chat App</h2>
+
+    <label>Welcome, <span id="user"></span></label><br><br>
+
+    <select id="room" class="input">
+      <option value="devops">DevOps</option>
+      <option value="cloud">Cloud Computing</option>
+      <option value="covid19">COVID-19</option>
+      <option value="sports">Sports</option>
+      <option value="nodeJS">NodeJS</option>
+    </select>
+
+    <button id="joinBtn">Join Chat Room</button>
+
+    <br><br>
+    <button id="logoutBtn" class="danger">Logout</button>
+  </div>
+
+  <script>
+    document.getElementById("user").innerText = localStorage.getItem("username");
+
+    document.getElementById("joinBtn").onclick = () => {
+      const r = document.getElementById("room").value;
+      window.location.href = `chat.html?room=${r}`;
+    };
+
+    document.getElementById("logoutBtn").onclick = () => {
+      localStorage.clear();
+      window.location.href = "login.html";
+    };
+  </script>
+</body>
+</html>

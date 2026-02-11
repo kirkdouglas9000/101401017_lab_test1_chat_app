@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signup</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Signup</h2>
+
+    <input id="username" class="input" placeholder="Username">
+    <input id="firstname" class="input" placeholder="First Name">
+    <input id="lastname" class="input" placeholder="Last Name">
+    <input id="password" class="input" placeholder="Password" type="password">
+
+    <button id="signupBtn">Signup</button>
+
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <script>
+    document.getElementById("signupBtn").onclick = async () => {
+      const data = {
+        username: username.value,
+        firstname: firstname.value,
+        lastname: lastname.value,
+        password: password.value
+      };
+
+      const res = await fetch("/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      alert(result.message);
+
+      if (res.ok) window.location.href = "login.html";
+    };
+  </script>
+</body>
+</html>
